@@ -8,18 +8,15 @@ class Gumtree < Formula
   depends_on "openjdk@17"
 
   def install
-    libexec.install "gumtree-#{version}"
-
-    (bin/"gumtree").write <<~SH
-      #!/bin/sh
-      PATH="#{formula_opt_bin("openjdk@17")}:${PATH}"
-      export PATH
-      exec "#{libexec}/gumtree-#{version}/bin/gumtree" "$@"
-    SH
-    chmod 0755, bin/"gumtree"
+    libexec.install Dir["*"]
+    # GumTree's launcher uses JAVA_HOME before the PATH.
+    (bin/"gumtree").write_env_script libexec/"bin/gumtree", Language::Java.java_home_env("17")
   end
 
   test do
-    system bin/"gumtree", "list"
+    (testpath/"A.java").write "class A { int f() { return 1; } }"
+    (testpath/"B.java").write "class A { int f() { return 2; } }"
+    output = shell_output("#{bin}/gumtree textdiff #{testpath}/A.java #{testpath}/B.java")
+    assert_match "update-node", output
   end
 end
