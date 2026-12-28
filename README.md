@@ -6,7 +6,7 @@ Install the latest stable GumTree release with:
 brew install GumTreeDiff/gumtree/gumtree
 ```
 
-The formula installs the GumTree command-line distribution and its Java 17 runtime. To upgrade after a new formula release is published, run:
+The formula installs the GumTree command-line distribution and its Java 25 runtime. To upgrade after a new formula release is published, run:
 
 ```sh
 brew upgrade gumtree
